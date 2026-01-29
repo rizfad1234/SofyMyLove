@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily Garden for Sofy</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #87CEEB, #B0E0E6); /* Langit biru */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Posisikan bunga di bawah */
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Latar belakang bukit/perkebunan */
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%; /* Tinggi bukit */
+            background: linear-gradient(to top, #4CAF50, #8BC34A); /* Warna hijau bukit */
+            border-top-left-radius: 50% 20%;
+            border-top-right-radius: 50% 20%;
+            z-index: 0;
+        }
+
+        /* Awan */
+        .cloud {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: moveCloud 20s linear infinite;
+        }
+        .cloud:nth-child(1) { width: 100px; height: 60px; top: 10%; left: 10%; animation-delay: 0s; }
+        .cloud:nth-child(2) { width: 120px; height: 70px; top: 15%; left: 40%; animation-delay: 5s; }
+        .cloud:nth-child(3) { width: 90px; height: 50px; top: 8%; left: 70%; animation-delay: 10s; }
+
+        @keyframes moveCloud {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(120vw); }
+        }
+
+        .flower-container {
+            position: absolute;
+            bottom: 10%; /* Posisikan bunga sedikit di atas bukit */
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .flower {
+            position: relative;
+            transform: scale(var(--flower-scale, 1)); /* Skala untuk variasi ukuran */
+            animation: sway 5s ease-in-out infinite alternate; /* Animasi bergoyang */
+            margin: 0 15px; /* Spasi antar bunga */
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg) scale(var(--flower-scale, 1)); }
+            50% { transform: rotate(2deg) scale(var(--flower-scale, 1)); }
+            100% { transform: rotate(-2deg) scale(var(--flower-scale, 1)); }
+        }
+
+        /* Batang Bunga */
+        .stem {
+            width: 6px;
+            height: var(--stem-height, 150px); /* Tinggi batang bervariasi */
+            background: linear-gradient(to bottom, #4d5d3f, #2d3a1f);
+            border-radius: 3px;
+            margin-top: 50px;
+            position: relative; /* Untuk daun */
+        }
+
+        /* Daun */
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            background: #4d5d3f;
+            border-radius: 0 50% 50% 0;
+            top: 50%;
+            left: 2px;
+            transform-origin: top left;
+            transform: rotate(-30deg);
+        }
+        .leaf.right {
+            transform: rotate(30deg);
+            left: auto;
+            right: 2px;
+            border-radius: 50% 0 0 50%;
+        }
+
+
+        /* Kelopak Bunga Lily */
+        .petal {
+            position: absolute;
+            background: var(--petal-color, #ffffff); /* Warna Lily bisa bervariasi */
+            width: 35px;
+            height: 100px;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            bottom: var(--petal-bottom, 150px);
+            left: 50%;
+            transform-origin: bottom center;
+            opacity: 0.9;
+            box-shadow: inset 0 0 15px var(--petal-shadow, #e0e0e0);
+            animation: bloom 3s ease-in-out forwards;
+        }
+
+        /* Variasi Posisi Kelopak */
+        .petal:nth-child(1) { transform: translateX(-50%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translateX(-50%) rotate(60deg); }
+        .petal:nth-child(3) { transform: translateX(-50%) rotate(120deg); }
+        .petal:nth-child(4) { transform: translateX(-50%) rotate(180deg); }
+        .petal:nth-child(5) { transform: translateX(-50%) rotate(240deg); }
+        .petal:nth-child(6) { transform: translateX(-50%) rotate(300deg); }
+
+        /* Bagian tengah bunga (Benang Sari) */
+        .center {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #ffd700;
+            border-radius: 50%;
+            bottom: var(--petal-bottom, 150px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        /* Animasi Mekar */
+        @keyframes bloom {
+            0% {
+                height: 0;
+                opacity: 0;
+                transform: translateX(-50%) rotate(0deg) scale(0);
+            }
+            100% {
+                opacity: 0.9;
+            }
+        }
+
+        .message {
+            position: absolute;
+            bottom: 30px;
+            color: #fff;
+            font-family: 'Brush Script MT', cursive; /* Font yang lebih romantis */
+            font-size: 3em;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+            animation: fadeInMessage 5s ease-in forwards;
+            z-index: 2;
+        }
+
+        @keyframes fadeInMessage {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hills"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <div class="flower-container">
+        <div class="flower" style="--flower-scale: 0.8; --stem-height: 130px; --petal-bottom: 130px; --petal-color: #ffccdd; --petal-shadow: #ff99bb;">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <div class="flower" style="--flower-scale: 1.1; --stem-height: 180px; --petal-bottom: 180px; --petal-color: #ffffff; --petal-shadow: #e0e0e0;">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <div class="flower" style="--flower-scale: 0.9; --stem-height: 140px; --petal-bottom: 140px; --petal-color: #fffacd; --petal-shadow: #eedd82;">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <div class="flower" style="--flower-scale: 0.7; --stem-height: 120px; --petal-bottom: 120px; --petal-color: #e0ffff; --petal-shadow: #add8e6;">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="message">LOVE YOU SOFY SAYANGG</div>
+
+</body>
+</html>
